@@ -137,11 +137,11 @@ pre em{font-style:normal;color:var(--acc)}
 <ul class="chips"><li>Razorpay</li><li>Zoho Books</li><li>REST APIs</li><li>Webhooks</li><li>OAuth 2.0</li><li>JWT</li></ul></div>
 </div></section>
 </main>
-<div class="w end"><a class="p" href="index.html#work">Back to my work</a><a href="https://freightnaut.com/">Visit Freightnaut ↗</a></div>
+<div class="w end"><a class="p" href="case-bugraid.html">Next: BugRaid →</a><a href="index.html#work">Back to my work</a><a href="https://freightnaut.com/">Visit Freightnaut ↗</a></div>
 <script>
 (function(){
 var d=new Date(),m=document.getElementById('months');
-var n=(d.getFullYear()-2025)*12+d.getMonth()-3;m.dataset.n=n;m.textContent=n;
+if(m){var n=(d.getFullYear()-2025)*12+d.getMonth()-3;m.dataset.n=n;m.textContent=n}
 if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.documentElement.classList.add('js');
 function count(b){var t=+b.dataset.n,s=performance.now();(function f(now){var k=Math.min(1,Math.max(0,(now-s)/1200));b.textContent=(b.dataset.p||'')+Math.round(t*(1-Math.pow(1-k,3)))+(b.dataset.s||'');if(k<1)requestAnimationFrame(f)})(s)}
@@ -149,7 +149,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 document.querySelectorAll('.rv').forEach(function(s){io.observe(s)});
 var nodes=document.querySelectorAll('.node'),steps=document.querySelectorAll('ol li'),i=0;
 document.querySelector('ol').classList.add('live');
-function tick(){nodes.forEach(function(x,j){x.classList.toggle('on',j===i)});steps.forEach(function(x,j){x.classList.toggle('on',j===i)});i=(i+1)%5}
+function tick(){nodes.forEach(function(x,j){x.classList.toggle('on',j===i)});steps.forEach(function(x,j){x.classList.toggle('on',j===i)});i=(i+1)%steps.length}
 tick();setInterval(tick,1800);
 })();
 </script>

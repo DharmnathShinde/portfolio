@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freightnaut case study · Dharmnath Shinde</title>
+<meta name="claude:search" content="A case study of Dharmnath Shinde's accounting and payments work on Freightnaut, an export documentation and freight product. It covers the product, his role, what he built and how a payment reaches the books.">
+<link rel="icon" href="favicon.png?v=2" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#090b0c;--card:#14181a;--ink:#f1f3ee;--mute:#98a09c;--line:#262d2f;--acc:#3ee6c1;--g:linear-gradient(100deg,#3ee6c1,#4fb4ff 50%,#a07bff)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 'Instrument Sans',system-ui,sans-serif}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center}
+nav.w{padding-top:22px}
+nav a{text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-weight:600;font-size:15px}
+header.w{padding-top:48px;padding-bottom:40px}
+small,.k{display:block;color:var(--acc);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(40px,7vw,78px);margin:14px 0 20px}
+h1 em,h2 em{font-family:'Instrument Serif',serif;text-transform:none;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lead{max-width:60ch;color:var(--mute);font-size:19px}
+.logo{display:inline-block;background:#0f0f0f;border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin-bottom:28px}
+.logo img{display:block;height:36px;width:auto}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.facts div{padding:18px 16px 18px 0}
+.facts p{font-weight:600}
+section{padding:64px 0 0}
+h2{font-size:clamp(28px,4vw,42px);margin:8px 0 18px}
+section>p{max-width:68ch;color:var(--mute);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.card{background:linear-gradient(160deg,#1a2124,#101314);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-size:19px;margin-bottom:8px;line-height:1.3}
+.card p{color:var(--mute);font-size:16px}
+ol{list-style:none;margin-top:24px;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 22px 58px}
+ol li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--g);color:#090b0c;display:grid;place-items:center;font-weight:700}
+ol li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:var(--line)}
+ol span{display:block;color:var(--mute)}
+.end{display:flex;gap:12px;flex-wrap:wrap}
+.w.end{padding-top:64px;padding-bottom:72px}
+.end a{text-decoration:none;border-radius:99px;padding:12px 24px;font-weight:700;border:1px solid var(--line)}
+.end a.p{background:var(--g);color:#090b0c;border:0}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="index.html">← Dharmnath Shinde</a><a href="index.html#contact">Get in touch</a></nav>
+<header class="w">
+<span class="logo"><img src="freightnaut-logo.png" alt="Freightnaut"></span>
+<small>Case study 01</small>
+<h1>Keeping the money side <em>in step</em></h1>
+<p class="lead">How I work on accounting and payments in Freightnaut, a product that helps exporters with documents, shipments and freight.</p>
+</header>
+<div class="w"><div class="facts"><div><small>Role</small><p>Software Development Engineer I</p></div><div><small>Company</small><p>P99Soft</p></div><div><small>Timeline</small><p>Apr 2025 – present</p></div><div><small>My area</small><p>Accounting and payments</p></div></div></div>
+<main class="w">
+<section><span class="k">The product</span><h2>Less paperwork <em>for exporters</em></h2>
+<p>A single export shipment can need many documents. Freightnaut generates them with AI and brings quotes, container tracking and inventory into the same place.</p>
+<p>The <a href="https://freightnaut.com/">Freightnaut website</a> says documents are ready in under 90 seconds. That is the product's claim, built by the whole team.</p></section>
+<section><span class="k">The problem I work on</span><h2>Invoices, payments and books <em>must agree</em></h2>
+<p>An invoice is raised in one place, the payment happens at a payment gateway, and the accounts may be kept in another tool. If these drift apart, someone has to match them by hand and the ledger cannot be trusted.</p></section>
+<section><span class="k">What I built</span><h2>Three connected <em>pieces</em></h2>
+<div class="grid">
+<div class="card"><h3>Accounting module</h3><p>I own it end to end: the financial data model and the workflows for invoicing, reconciliation and ledger consistency.</p></div>
+<div class="card"><h3>Payment Service</h3><p>Built with Razorpay. It starts and captures payments, then uses webhooks to reconcile them against invoices.</p></div>
+<div class="card"><h3>Zoho Books integration</h3><p>REST APIs and webhook workflows, with OAuth 2.0 token refresh and JWT authentication across internal APIs.</p></div>
+</div></section>
+<section><span class="k">How it works</span><h2>A payment, <em>step by step</em></h2>
+<ol>
+<li><b>Invoice</b><span>The amount to be paid is recorded in the Accounting module.</span></li>
+<li><b>Payment starts</b><span>The Payment Service initiates it with Razorpay.</span></li>
+<li><b>Payment captured</b><span>Razorpay collects the money.</span></li>
+<li><b>Webhook arrives</b><span>Razorpay reports what happened.</span></li>
+<li><b>Reconciliation</b><span>The payment is matched against its invoice.</span></li>
+</ol></section>
+</main>
+<div class="w end"><a class="p" href="index.html#work">Back to my work</a><a href="https://freightnaut.com/">Visit Freightnaut ↗</a></div>
+</body>
+</html>

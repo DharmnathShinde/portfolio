@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dharmnath Shinde · Full-Stack Developer</title>
+<meta name="claude:search" content="A one-page developer portfolio for Dharmnath Shinde, a full-stack developer. It shows project cards with filters, a system diagram, work experience, products, client projects, skills and contact links, in a bold dark layout with scrolling animations.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#090b0c;--card:#14181a;--ink:#f1f3ee;--mute:#98a09c;--line:#262d2f;--acc:#3ee6c1;--c2:#ff9f45;--c3:#6f8cff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num,.cap h3,.giant{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02}
+em.s{font-family:'Instrument Serif',Georgia,serif;text-transform:none;color:var(--mute)}
+h2{font-size:clamp(44px,7vw,96px);margin:8px 0 36px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}section{padding:90px 0;scroll-margin-top:30px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:9}
+nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:8;display:flex;align-items:center;gap:28px;background:#101314e6;border:1px solid var(--line);border-radius:40px;padding:8px 8px 8px 20px;white-space:nowrap;font-size:14px;backdrop-filter:blur(10px)}
+nav a{text-decoration:none}.btn{display:inline-block;border:1px solid var(--line);border-radius:40px;padding:11px 22px;font:600 14px 'Instrument Sans',sans-serif;text-decoration:none;background:none;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#04110d}
+.hero{min-height:92vh;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:20px;padding-top:110px}
+h1{font-size:clamp(46px,7vw,100px);margin:18px 0}h1 span{display:block;color:var(--acc)}
+.hero p{max-width:46ch;color:var(--mute);margin-bottom:26px;font-size:18px}
+.orb{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,#3ee6c122,transparent 68%)}
+.orb b{font:400 clamp(90px,13vw,190px)/1 Anton,sans-serif;animation:float 6s ease-in-out infinite}
+.orb::before,.orb::after{content:"";position:absolute;inset:11%;border:1px dashed #3ee6c155;border-radius:50%;animation:spin 40s linear infinite}
+.orb::after{inset:24%;animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}@keyframes float{50%{translate:0 -14px}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.stats div{padding:18px 22px;border-left:1px solid var(--line)}.stats div:first-child{border:0}.num{font-size:48px;display:block}
+.band{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.band div{display:inline-flex;align-items:center;gap:38px;padding-right:38px;animation:move 30s linear infinite;font:400 clamp(34px,5vw,62px) Anton,sans-serif;color:#5d6562}
+.band em{font-style:normal;font-size:20px;color:var(--acc)}.band.sm div{font-size:18px;color:var(--ink)}
+@keyframes move{to{translate:-50% 0}}
+.fil{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}.fil button[aria-pressed=true]{background:var(--acc);color:#04110d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:translate .3s,border-color .3s,opacity .7s}
+.pc:hover{translate:0 -6px;border-color:var(--acc)}.pc[hidden]{display:none}
+.pc img,.art{width:100%;aspect-ratio:756/406;object-fit:cover;display:block}
+.art{position:relative;overflow:hidden;background:#0d1112}.art i{position:absolute;aspect-ratio:1;border-radius:50%;width:38%;left:18%;top:14%;border:1px solid #3ee6c155}
+.art i:nth-child(2){left:44%;top:22%;border-radius:8%;rotate:45deg;width:30%;background:#6f8cff33}.art i:nth-child(3){left:34%;top:46%;width:22%;border:0;background:var(--acc);border-radius:30%}
+.a2 i:nth-child(3){background:var(--c2);left:52%}.a3 i:nth-child(3){background:var(--c3);left:24%}
+.pb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}.pb h3{font-size:24px;line-height:1.2}.pb p{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid currentColor;border-radius:30px;padding:2px 12px;font-size:12px;opacity:.85}
+.go{margin-top:auto;font-weight:600;color:var(--acc);text-decoration:none}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;padding-bottom:14px}
+.st{flex:0 0 min(420px,85%);min-width:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.st b{display:block;font:400 100px/1 Anton,sans-serif;color:#3ee6c155}.st h3{font-size:40px}.st p{color:var(--mute)}
+.arrows{display:flex;gap:8px;margin-top:12px}
+.track{scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.split{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}.split>.head{position:sticky;top:100px}
+.cap{position:sticky;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;min-height:330px;margin-bottom:40px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:0 -10px 30px #0008}
+.cap small{color:inherit}.cap h3{font-size:clamp(38px,5vw,64px)}
+.c2{background:var(--c2);color:#160b02}.c3{background:var(--c3);color:#070b1c}.c4{background:var(--acc);color:#04110d}
+.job{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:34px 0;border-top:1px solid var(--line)}
+.job .m{color:var(--acc);font-weight:600}.job h3{font-size:24px}.job h4{margin-top:18px}.job ul{margin:8px 0 0 18px;color:var(--mute)}.job li{max-width:70ch;margin-bottom:5px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}.box p{color:var(--mute)}.box h3{margin:8px 0}
+.about{font-size:clamp(20px,2.4vw,30px);max-width:34ch;line-height:1.45}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:52px;border:1px solid transparent;border-radius:32px;background:linear-gradient(150deg,#172230,#101416 65%) padding-box,linear-gradient(120deg,#3ee6c1aa,#4fb4ff44 45%,#a07bffaa) border-box;box-shadow:0 30px 80px #0008}
+.talk h2{font-size:clamp(44px,6vw,84px);margin:10px 0 18px}.talk .lead{color:var(--mute);font-size:18px;max-width:38ch}
+.ways{display:grid;gap:14px;min-width:0}.way{min-width:0;background:#ffffff08;border:1px solid var(--line);border-radius:20px;padding:22px}
+.mail{font-size:clamp(17px,1.8vw,23px);font-weight:600;margin:6px 0 16px;overflow-wrap:anywhere}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.links a{text-decoration:none;font-weight:600;font-size:18px;overflow-wrap:anywhere;transition:translate .3s,border-color .3s}.links a:hover{translate:0 -4px;border-color:var(--acc)}.links span{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+@media(max-width:860px){.talk{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 20px}.links{grid-template-columns:minmax(0,1fr)}}
+.giant{font-size:11.5vw;text-align:center;color:transparent;-webkit-text-stroke:1px #6b7471;white-space:nowrap;padding:30px 0}
+.js .rv{opacity:0;translate:0 30px}.rv{transition:opacity .7s,translate .7s}.js .rv.in{opacity:1;translate:0}.js .pc.in:hover{translate:0 -6px}
+@media(max-width:860px){.hero,.split,.job,.three{grid-template-columns:1fr}.split>.head{position:static}.orb{max-width:320px;width:100%;margin:auto}nav{gap:14px}nav .hide{display:none}.stats .num{font-size:34px}.stats div{padding:14px 10px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;translate:0}}
+
+h1 i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}h1 span i{animation-delay:.15s}
+@keyframes rise{from{opacity:0;translate:0 .5em;rotate:3deg}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(circle,#3ee6c11c,transparent 65%);pointer-events:none;z-index:1;translate:-999px}
+.pay{perspective:1100px;position:relative;min-width:0}
+@media(max-width:860px){.pay{overflow:hidden}.hero>*{min-width:0}.hero{grid-template-columns:minmax(0,1fr)}}
+.deck{position:relative;background:linear-gradient(160deg,#182022,#0f1314);border:1px solid #3ee6c144;border-radius:28px;padding:24px;box-shadow:0 30px 80px #000a,0 0 60px #3ee6c122;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-9deg));transition:transform .25s}
+.deck header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.amt{font:400 clamp(46px,6vw,68px)/1.1 Anton,sans-serif;margin:10px 0}
+.rail{list-style:none;position:relative;margin:8px 0 18px}
+.rail li{display:flex;align-items:center;gap:14px;padding:9px 0;color:var(--mute);transition:color .3s}
+.rail li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #3b4648;flex:none;transition:.3s}
+.rail li.on{color:var(--ink)}.rail li.on::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px #3ee6c133,0 0 18px var(--acc)}
+.deck .btn{width:100%}
+.stamp{position:absolute;right:18px;top:104px;border:3px solid var(--acc);color:var(--acc);border-radius:10px;padding:4px 14px;font:400 26px Anton,sans-serif;text-transform:uppercase;rotate:-12deg;opacity:0;scale:2.4;transition:.35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.on{opacity:1;scale:1}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9;animation:pop .9s ease-out forwards}
+@keyframes pop{to{translate:var(--x) var(--y);opacity:0;scale:.2}}
+.pc{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media(max-width:860px){.deck{transform:none}}
+.who{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.who figure{position:relative;border-radius:28px;overflow:hidden;border:1px solid #3ee6c144;box-shadow:0 30px 80px #000a,0 0 60px #3ee6c11f}
+.who img{display:block;width:100%;height:auto}
+.who figcaption{position:absolute;inset:auto 0 0;padding:60px 24px 20px;background:linear-gradient(transparent,#090b0ce6);display:flex;flex-direction:column}
+.who figcaption span{color:var(--acc);font-size:13px}
+@media(max-width:860px){.who{grid-template-columns:1fr}.who figure{max-width:420px}}
+.line{display:block;font:14px/1.6 ui-monospace,Consolas,monospace;background:#111618;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;margin-bottom:22px;width:fit-content;max-width:100%}
+.line b{color:var(--c3);font-weight:600}.line em{font-style:normal;color:var(--acc);white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.tabs .btn{width:auto!important;padding:6px 14px}.tabs .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.line{display:block;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--acc);border-left:3px solid var(--acc);padding-left:10px;overflow-wrap:anywhere}
+.stamp{top:104px}
+.arch{list-style:none;margin:18px 0 22px}.arch li{position:relative;border:1px solid var(--line);border-radius:14px;background:#ffffff08;padding:12px 18px;margin-bottom:26px}.arch li:last-child{margin-bottom:0}.arch b{display:block;font-size:17px}.arch span{display:block;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--acc)}
+.arch li:not(:last-child)::before{content:"";position:absolute;left:28px;top:100%;width:2px;height:27px;background:#3ee6c155}.arch li:not(:last-child)::after{content:"";position:absolute;left:25px;top:100%;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:flow 1.8s ease-in-out infinite}
+@keyframes flow{from{translate:0 -2px;opacity:0}30%,70%{opacity:1}to{translate:0 21px;opacity:0}}
+.plug{font-size:13px;color:var(--mute);margin:0 0 10px!important;max-width:none!important}.deck .plug{font-size:13px}
+
+:root{--g:linear-gradient(100deg,#3ee6c1,#4fb4ff 50%,#a07bff);--warm:linear-gradient(135deg,#ffb457,#ff6fa5)}
+body{background:linear-gradient(180deg,#090b0c 0%,#0b1020 25%,#0a1516 50%,#120e22 75%,#090b0c 100%)}
+h1 span i,h2 em.s,.num{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span i{width:fit-content;padding-right:.06em}h2 em.s{padding-right:.1em}.num{width:fit-content}
+.btn.p,.fil button[aria-pressed=true]{background:var(--g);border-color:transparent;color:#06121a}
+#bar{background:var(--g)}
+small{color:#5fd8e0}
+.deck,.pc,.st,.box{background:linear-gradient(155deg,#1b2430,#101516 65%)}
+.st,.box{border-color:#2c3850}
+.cap{background:linear-gradient(135deg,#1d2b3a,#14181a)}
+.cap.c2{background:var(--warm)}.cap.c3{background:linear-gradient(135deg,#4fb4ff,#8b6cff)}.cap.c4{background:linear-gradient(135deg,#3ee6c1,#4fb4ff)}
+.who figure{padding:2px;background:var(--g)}.who img{border-radius:26px}.who figcaption{inset:auto 2px 2px;border-radius:0 0 26px 26px}
+.giant{background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;color:transparent;opacity:.55}
+.grid{grid-template-columns:repeat(2,1fr)}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px}.tiles .num{font-size:76px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bars{list-style:none;margin:18px 0 10px}.bars li{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;padding:9px 0;font-size:14px}
+.bars i{position:relative;height:12px;background:#ffffff0d;border-radius:4px}
+.bars u{position:absolute;left:var(--x,0);top:0;bottom:0;width:var(--w);border-radius:0 4px 4px 0;background:#4fb4ff;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+.js .box.rv:not(.in) u{transform:scaleX(0)}.bars li:hover u{filter:brightness(1.3)}.bars b{text-align:right}
+.tl li{padding:16px 0}.tl em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+@media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.tiles .num{font-size:52px}.bars li{grid-template-columns:110px 1fr 40px;gap:8px;font-size:12px}}
+.band .logo{display:inline-flex;align-items:center;height:84px;padding:8px 20px;background:#e6e6e6;border-radius:18px}.band .logo img{display:block;height:100%;width:auto}
+.tag{display:inline-flex;height:56px;padding:6px 12px;background:#e6e6e6;border-radius:12px;margin:8px 0}.tag img{height:100%;width:auto;max-width:100%;object-fit:contain}.job h4 .tag{height:38px;padding:4px 10px;border-radius:8px;vertical-align:middle;margin:0 10px 0 0}
+.p99{height:26px;width:auto;vertical-align:-6px;margin-left:6px;border-radius:4px}
+nav .brand{font-size:16px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band .logo.dk,.tag.dk{background:#0f0f0f;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow" aria-hidden="true"></div>
+<nav aria-label="Main"><b class="brand">Dharmnath Shinde</b><a class="hide" href="#projects">Work</a><a class="hide" href="#skills">Capabilities</a><a class="hide" href="#work">Experience</a><a class="hide" href="#about">About</a><a class="btn p" href="#contact">Get in touch</a></nav>
+<header class="w hero"><div><small>Full-Stack Developer · Pune</small><h1><i>Engineering systems</i><span><i>you can trust.</i></span></h1><p>I'm Dharmnath, a full-stack developer. I build SaaS, logistics, incident-monitoring and AI-enabled products, from the database to the screen, with Node.js, TypeScript and React.</p><a class="btn p" href="#projects">See my projects ↘</a> <a class="btn" href="#contact">Get in touch</a></div><div class="pay" id="pay"><div class="deck" id="deck"><small>How I build a system</small><ol class="arch"><li><b>Interface</b><span>React · Next.js · TypeScript</span></li><li><b>APIs and services</b><span>Node.js · Express.js · webhooks</span></li><li><b>Data</b><span>PostgreSQL · MongoDB · Redis</span></li><li><b>Cloud and delivery</b><span>AWS · Docker · CI/CD</span></li></ol><p class="plug">Integrations I have worked with</p><div class="chips"><span class="chip">Razorpay</span><span class="chip">Zoho Books</span><span class="chip">Slack</span><span class="chip">Jira</span><span class="chip">PagerDuty</span><span class="chip">Datadog</span><span class="chip">Grafana</span></div></div></div></header>
+<div class="w"><div class="stats"><div><small>Experience</small><span class="num" data-n="2.5" data-d="1" data-s="+ yrs">2.5+ yrs</span></div><div><small>Downloads of my app, Messora</small><span class="num" data-n="500" data-d="0" data-s="+">500+</span></div><div><small>Rank in P99Soft hackathon</small><span class="num">1st</span></div></div></div>
+<section style="padding-bottom:0"><div class="w"><small>Where I work and products I have helped build</small></div></section>
+<div class="band "><div><span class="logo dk"><img src="p99soft-logo.png" alt="P99Soft"></span><em>✦</em><span class="logo dk"><img src="freightnaut-logo.png" alt="Freightnaut"></span><em>✦</em><span class="logo"><img src="bugraid-logo.png" alt="Bugraid.ai"></span><em>✦</em><span class="logo"><img src="breenzo-logo.png" alt="Breenzo"></span><em>✦</em><span class="logo"><img src="messora-logo.png" alt="Messora"></span><em>✦</em><span class="logo dk"><img src="p99soft-logo.png" alt="P99Soft"></span><em>✦</em><span class="logo dk"><img src="freightnaut-logo.png" alt="Freightnaut"></span><em>✦</em><span class="logo"><img src="bugraid-logo.png" alt="Bugraid.ai"></span><em>✦</em><span class="logo"><img src="breenzo-logo.png" alt="Breenzo"></span><em>✦</em><span class="logo"><img src="messora-logo.png" alt="Messora"></span><em>✦</em></div></div>
+<section id="projects"><div class="w"><small>Selected work</small><h2 class="rv">Apps and sites,<br>out in the world</h2>
+<div class="fil" role="group" aria-label="Filter projects"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="own" aria-pressed="false">Own product</button><button class="btn" data-f="client" aria-pressed="false">Client projects</button></div>
+<div class="grid"><article class="pc rv" data-c="own"><img src="messora.jpg" alt="Messora home page"><div class="pb"><small>Own product</small><h3>Messora</h3><p>Helps students and professionals in Pune find a home-style meal nearby.</p><div class="chips"><span class="chip">Android</span><span class="chip">Search</span><span class="chip">Maps</span></div><a class="go" href="https://messora.in" target="_blank" rel="noopener">Visit site ↗</a></div></article><article class="pc rv" data-c="client"><img src="blissever.jpg" alt="The Bliss Ever home page" style="object-fit:contain;background:#0d1112"><div class="pb"><small>Client project</small><h3>TheBlissEver</h3><p>A wedding photography site where couples browse stories and send an enquiry.</p><div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Flask</span><span class="chip">TensorFlow</span></div><a class="go" href="https://the-bliss-ever-git-main-vicky-autades-projects.vercel.app/" target="_blank" rel="noopener">Visit site ↗</a></div></article><article class="pc rv" data-c="client"><img src="infosec.jpg" alt="InfoSecWorld home page"><div class="pb"><small>Client project</small><h3>InfoSecWorld</h3><p>Where learners find cybersecurity courses, bootcamps and mentors.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">Strapi</span><span class="chip">Node.js</span></div><a class="go" href="https://infosecworld.in" target="_blank" rel="noopener">Visit site ↗</a></div></article><article class="pc rv" data-c="client"><img src="coincase.jpg" alt="Coincase artwork with crypto token names" style="object-position:top"><div class="pb"><small>Client project</small><h3>Coincase</h3><p>Lets people invest in themed baskets of crypto tokens.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">Blockchain</span></div></div></article></div></div></section>
+<section><div class="w"><small>Across my work</small><h2>Four products,<br><em class="s">different problems</em></h2><ol class="track" id="track"><li class="st"><small>Apr 2025 – now</small><h3><span class="tag dk"><img src="freightnaut-logo.png" alt="Freightnaut"></span></h3><p>Freight forwarding and logistics SaaS. I own the Accounting module and built the Razorpay Payment Service.</p></li><li class="st"><small>P99Soft · team lead</small><h3><span class="tag"><img src="breenzo-logo.png" alt="Breenzo"></span></h3><p>I led delivery and designed three event-driven services: LLM, Core and Slack.</p></li><li class="st"><small>Aug 2024 – Apr 2025</small><h3><span class="tag"><img src="bugraid-logo.png" alt="Bugraid.ai"></span></h3><p>Incident monitoring. I brought Jira, PagerDuty, Datadog and Grafana into one live alerting pipeline.</p></li><li class="st"><small>My own product</small><h3><span class="tag"><img src="messora-logo.png" alt="Messora"></span></h3><p>An Android app for finding home-style meals in Pune, with 500+ downloads.</p></li></ol><div class="arrows"><button class="btn" data-d="-1" aria-label="Previous product">←</button><button class="btn" data-d="1" aria-label="Next product">→</button></div></div></section>
+<section id="numbers"><div class="w"><small>By the numbers</small><h2 class="rv">The work,<br><em class="s">counted</em></h2><div class="tiles"><div class="box rv"><span class="num" data-n="4" data-d="0" data-s="">4</span><p>products I have helped build</p></div><div class="box rv"><span class="num" data-n="3" data-d="0" data-s="">3</span><p>event-driven services designed for Breenzo</p></div><div class="box rv"><span class="num" data-n="4" data-d="0" data-s="">4</span><p>monitoring tools joined into one alert pipeline</p></div><div class="box rv"><span class="num" data-n="6" data-d="0" data-s="">6</span><p>AWS services in my toolkit</p></div></div><div class="charts"><div class="box rv"><h3>Tools I work with, by area</h3><ul class="bars"><li title="AI and integrations: 10 listed"><span>AI and integrations</span><i><u style="--w:100%"></u></i><b>10</b></li><li title="Cloud and DevOps: 8 listed"><span>Cloud and DevOps</span><i><u style="--w:80%"></u></i><b>8</b></li><li title="Languages: 7 listed"><span>Languages</span><i><u style="--w:70%"></u></i><b>7</b></li><li title="Backend: 7 listed"><span>Backend</span><i><u style="--w:70%"></u></i><b>7</b></li><li title="Auth and testing: 7 listed"><span>Auth and testing</span><i><u style="--w:70%"></u></i><b>7</b></li><li title="Frontend: 5 listed"><span>Frontend</span><i><u style="--w:50%"></u></i><b>5</b></li><li title="Databases: 4 listed"><span>Databases</span><i><u style="--w:40%"></u></i><b>4</b></li></ul></div><div class="box rv"><h3>My time at <img class="p99" src="p99soft-logo.png" alt="P99Soft"></h3><ul class="bars tl"><li title="Frontend Intern: Nov 2023 – Aug 2024, 9 months"><span>Frontend Intern<em>Nov 2023 – Aug 2024</em></span><i><u style="--x:0.0%;--w:24.3%"></u></i><b>9 mo</b></li><li title="Associate Developer: Aug 2024 – Apr 2025, 8 months"><span>Associate Developer<em>Aug 2024 – Apr 2025</em></span><i><u style="--x:24.3%;--w:21.6%"></u></i><b>8 mo</b></li><li title="Software Engineer I: Apr 2025 – now, 20 months"><span>Software Engineer I<em>Apr 2025 – now</em></span><i><u style="--x:45.9%;--w:54.1%"></u></i><b>20 mo</b></li></ul><p>Intern to Software Engineer, one step at a time.</p></div></div></div></section>
+<section id="skills"><div class="w split"><div class="head"><small>Capabilities</small><h2>What I can<br>do for you</h2></div><div><div class="cap c1" style="top:100px"><small>01</small><h3>Backend and APIs</h3><p>APIs, webhooks and microservices that move data reliably between systems.</p><div class="chips"><span class=chip>Node.js</span><span class=chip>Express.js</span><span class=chip>PostgreSQL</span><span class=chip>MongoDB</span><span class=chip>Redis</span></div></div><div class="cap c2" style="top:116px"><small>02</small><h3>Frontend</h3><p>Screens that work on any size, built from reusable parts and updating live.</p><div class="chips"><span class=chip>React</span><span class=chip>Next.js</span><span class=chip>TypeScript</span><span class=chip>Tailwind CSS</span><span class=chip>Storybook</span></div></div><div class="cap c3" style="top:132px"><small>03</small><h3>Cloud and delivery</h3><p>Automated releases on AWS, with secure sign-in and tests in place.</p><div class="chips"><span class=chip>AWS</span><span class=chip>Docker</span><span class=chip>CI/CD</span><span class=chip>OAuth 2.0</span><span class=chip>Jest</span><span class=chip>Cypress</span></div></div><div class="cap c4" style="top:148px"><small>04</small><h3>AI-assisted building</h3><p>I write the spec first, then use AI tools to build, debug and review faster.</p><div class="chips"><span class=chip>Agentic AI</span><span class=chip>Claude Code</span><span class=chip>Cursor</span></div></div></div></div></section>
+<section id="work"><div class="w"><small>Experience</small><h2 class="rv">Where I've<br>worked</h2><div class="job rv"><p class="m">Apr 2025 – Present</p><div>
+<h3>Software Development Engineer I · P99Soft</h3>
+<h4>Freightnaut · freight forwarding and logistics SaaS</h4>
+<ul><li>Own the Accounting module: its data model and the invoicing and reconciliation workflows.</li><li>Built the Razorpay Payment Service, which matches each payment to its invoice automatically.</li><li>Connected Zoho Books, and secured internal APIs with JWT authentication.</li></ul>
+<h4>Breenzo</h4>
+<ul><li>Led the team and made architecture decisions with product and engineering.</li><li>Designed three event-driven services: LLM, Core and Slack.</li><li>Automated build and release for all services.</li><li>Worked spec-first, using Claude Code and Cursor.</li></ul>
+</div></div>
+<div class="job rv"><p class="m">Aug 2024 – Apr 2025</p><div>
+<h3>Associate Software Developer · P99Soft</h3>
+<h4>Bugraid.ai · Incident monitoring and alerting</h4>
+<ul><li>Built React and Node.js apps that keep each customer's data separate, with Okta and Google sign-in.</li><li>Shipped a Slack bot on my own, using Slack Bolt.</li><li>Brought alerts from Jira, PagerDuty, Datadog and Grafana into one live pipeline.</li></ul>
+</div></div>
+<div class="job rv"><p class="m">Nov 2023 – Aug 2024</p><div>
+<h3>Frontend Developer Intern · P99Soft</h3>
+<ul><li>Built reusable React and Material UI components that update live on any screen size.</li></ul>
+</div></div>
+</div></section>
+<section id="about"><div class="w who"><div><small>About</small><h2>Software built<br>to hold up in<br><em class="s">production</em></h2><p class="about">By day I look after accounting and payments at Freightnaut. On my own time I built Messora, and I take on freelance work through Code2Project.</p></div><figure class="rv"><img src="dharmnath.jpg" alt="Dharmnath Shinde in a navy suit" width="800" height="1000" loading="lazy"><figcaption><b>Dharmnath Shinde</b><span>Full-Stack Developer</span></figcaption></figure></div></section>
+<div class="band sm"><div><span>TypeScript</span><em>✦</em><span>Node.js</span><em>✦</em><span>React</span><em>✦</em><span>PostgreSQL</span><em>✦</em><span>AWS</span><em>✦</em><span>Docker</span><em>✦</em><span>Razorpay</span><em>✦</em><span>Zoho Books</span><em>✦</em><span>TypeScript</span><em>✦</em><span>Node.js</span><em>✦</em><span>React</span><em>✦</em><span>PostgreSQL</span><em>✦</em><span>AWS</span><em>✦</em><span>Docker</span><em>✦</em><span>Razorpay</span><em>✦</em><span>Zoho Books</span><em>✦</em></div></div>
+<section><div class="w three"><div class="box rv"><small>Award</small><h3>Dashing Debutant of the Year</h3><p>Presented by the P99Soft CEO, within 6 months of joining.</p></div><div class="box rv"><small>Hackathon</small><h3>1st rank</h3><p>First place in a P99Soft company hackathon.</p></div><div class="box rv"><small>Education</small><h3>B.E. Computer Engineering</h3><p>Savitribai Phule Pune University, SVIT Nashik, 2022 – 2025. React and Backend Developer certifications.</p></div></div></section>
+<section id="contact"><div class="w"><div class="talk rv"><div><small>Contact</small><h2>Have something<br>to <em class="s">build?</em></h2><p class="lead">Tell me what you're making and where you need help. Email is a good place to start.</p></div><div class="ways"><div class="way"><small>Email</small><p class="mail" id="em">dharmnath.shinde2003@gmail.com</p><div class="acts"><button class="btn p" id="copy">Copy email</button><a class="btn" href="mailto:dharmnath.shinde2003@gmail.com">Send an email</a></div></div><div class="links"><a class="way" href="https://linkedin.com/in/dharmnathshinde" target="_blank" rel="noopener">LinkedIn ↗<span>in/dharmnathshinde</span></a><a class="way" href="https://github.com/DharmnathShinde" target="_blank" rel="noopener">GitHub ↗<span>DharmnathShinde</span></a></div></div></div></div></section>
+<script>
+const $=s=>[...document.querySelectorAll(s)],bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.style.width=100*scrollY/(document.body.scrollHeight-innerHeight)+'%',{passive:true});
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});$('.rv').forEach(e=>o.observe(e))}
+$('.fil button').forEach(b=>b.onclick=()=>{$('.fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.pc').forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f;c.classList.add('in')})});
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,q=id=>document.getElementById(id);
+if(!calm&&matchMedia('(pointer:fine)').matches){
+addEventListener('pointermove',e=>q('glow').style.translate=e.clientX+'px '+e.clientY+'px');
+const tilt=(el,k,bx,by)=>{el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*k+'deg');el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*k+'deg')};el.onpointerleave=()=>{el.style.setProperty('--rx',bx);el.style.setProperty('--ry',by)}};
+tilt(q('deck'),14,'4deg','-9deg');$('.pc').forEach(c=>tilt(c,7,'0deg','0deg'))}
+
+if(!calm&&'IntersectionObserver' in window){const co=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;co.unobserve(e);const to=+e.dataset.n,dc=+e.dataset.d,t0=performance.now();
+const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1400));e.textContent=(to*(1-Math.pow(1-k,3))).toFixed(dc)+e.dataset.s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});$('[data-n]').forEach(e=>co.observe(e))}
+const t=document.getElementById('track');$('.arrows button').forEach(b=>b.onclick=()=>t.scrollBy({left:b.dataset.d*440,behavior:'smooth'}));
+const c=document.getElementById('copy');c.onclick=()=>navigator.clipboard.writeText(document.getElementById('em').textContent).then(()=>c.textContent='Email copied').catch(()=>c.textContent='Select the address to copy');
+</script>
+</body>
+</html>

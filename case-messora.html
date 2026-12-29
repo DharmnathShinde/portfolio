@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A case study of Messora, Dharmnath Shinde's own app for finding mess kitchens and tiffin services in Pune by dish and walking distance.">
 <link rel="icon" href="favicon.png?v=2" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@700&family=Instrument+Serif:ital@1&family=Instrument+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#090b0c;--card:#14181a;--ink:#f1f3ee;--mute:#98a09c;--line:#262d2f;--acc:#3ee6c1;--g:linear-gradient(100deg,#3ee6c1,#4fb4ff 50%,#a07bff)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -72,6 +72,21 @@ pre em{font-style:normal;color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.wire::after{animation:none;display:none}.js .rv{opacity:1;transform:none;transition:none}}
 .logo.lt{background:#fff}
 .shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:20px;margin-top:40px}
+/* buttons */
+.btn,.cs,.go,nav a.btn,nav.w a,.end a{font-family:'Space Grotesk','Instrument Sans',system-ui,sans-serif;font-weight:700;font-size:13px;line-height:1;letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:99px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s,border-color .25s,background-color .25s}
+.btn,.go,nav.w a,.end a{border:1px solid #33403f;background-color:#ffffff08}
+.btn:hover,.go:hover,nav.w a:hover,.end a:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 8px 22px #3ee6c126}
+.btn.p,.fil button[aria-pressed=true],.cs,.end a.p{background:linear-gradient(100deg,#3ee6c1,#4fb4ff 50%,#a07bff);color:#06121a;border:0;box-shadow:0 6px 20px #4fb4ff40}
+.btn.p:hover,.cs:hover,.end a.p:hover{transform:translateY(-2px);box-shadow:0 12px 30px #4fb4ff73}
+.btn.p::after,.cs::after,.end a.p::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffffa6,transparent);transform:skewX(-20deg);transition:left .6s;z-index:-1}
+.btn.p:hover::after,.cs:hover::after,.end a.p:hover::after{left:130%}
+.btn:active,.cs:active,.go:active,.end a:active{transform:translateY(0) scale(.97)}
+.cs{margin:14px 0 6px;align-self:flex-start}
+.go{margin-top:auto;align-self:flex-start;min-height:40px;padding:0 18px;color:var(--acc)}
+.fil .btn,.tabs .btn{min-height:40px;font-size:12px}
+.arrows .btn{width:48px;min-height:48px;padding:0;font-size:20px;letter-spacing:0}
+@media(max-width:480px){.btn,.cs,.go,nav.w a,.end a{font-size:12px;letter-spacing:.06em;padding:0 18px}.arrows .btn{padding:0}}
+@media(prefers-reduced-motion:reduce){.btn,.cs,.go,.end a,nav.w a{transition:none}.btn.p::after,.cs::after,.end a.p::after{display:none}}
 </style>
 </head>
 <body>
